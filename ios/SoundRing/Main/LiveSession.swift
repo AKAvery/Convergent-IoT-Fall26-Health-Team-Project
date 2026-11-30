@@ -262,7 +262,7 @@ extension SoundCue {
     init(name a: NameAlert) {
         self.init(id: a.id.uuidString, title: "Your name", kind: Self.quote(a.text),
                   symbol: "person.wave.2.fill", group: .urgent, azimuthDeg: Double(a.azimuthDeg ?? 0),
-                  directionText: a.azimuthDeg == nil ? "Direction unclear" : nil)
+                  directionText: a.azimuthDeg == nil ? "Direction unclear" : nil, isName: true)
     }
 
     /// What was said, short enough for a chip: "Hey Avery, come h…" in curly quotes.

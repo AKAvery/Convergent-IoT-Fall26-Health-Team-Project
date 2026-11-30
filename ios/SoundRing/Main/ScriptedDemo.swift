@@ -55,7 +55,7 @@ enum ScriptedDemo {
         var out: [SoundCue] = []
         if name.contains(t) {
             out.append(SoundCue(id: "demo-name", title: "Your name", kind: SoundCue.quote("Hey David, over here!"),
-                                symbol: "person.wave.2.fill", group: .urgent, azimuthDeg: 270 + wobble))
+                                symbol: "person.wave.2.fill", group: .urgent, azimuthDeg: 270 + wobble, isName: true))
         }
         if horn.contains(t) {
             out.append(SoundCue(id: "demo-horn", title: "Car horn", symbol: "car.fill", group: .urgent,

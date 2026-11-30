@@ -5,6 +5,13 @@ import SwiftUI
 /// post and the Watch.
 struct SoundDial: View {
     var cues: [SoundCue]
+
+    /// `cues` in drawing order (ZStack: later is on top): a name alert over urgent sounds over the
+    /// rest; ties keep their order.
+    private var layered: [SoundCue] {
+        cues.enumerated().sorted { ($0.element.drawPriority, $0.offset) < ($1.element.drawPriority, $1.offset) }
+            .map(\.element)
+    }
     var centerSymbol = "figure.stand"
     var showDistance = true
     var showChips = true
@@ -35,7 +42,7 @@ struct SoundDial: View {
                     .frame(width: r * 0.95, height: r * 0.95)
                     .position(c)
 
-                ForEach(cues) { cue in
+                ForEach(layered) { cue in
                     CueArc(color: cue.group.color, azimuthDeg: cue.azimuthDeg, radius: arcRadius, width: arcWidth)
                         .position(c)
                 }
@@ -50,7 +57,7 @@ struct SoundDial: View {
                     .position(c)
 
                 if showChips {
-                    ForEach(cues) { cue in
+                    ForEach(layered) { cue in
                         CueChip(cue: cue, showDistance: showDistance, compact: compact)
                             .position(chipPoint(c, r, cue.azimuthDeg, in: geo.size))
                     }

@@ -29,8 +29,13 @@ struct SoundCue: Identifiable, Equatable, Sendable {
     var azimuthDeg: Double               // 0° ahead, clockwise (90° right, 180° behind)
     var distanceM: Double? = nil
     var directionText: String? = nil     // overrides the computed direction, e.g. "Behind you"
+    var isName = false                   // someone said the wearer's name
 
     var isUrgent: Bool { group == .urgent }
+
+    /// Drawing order on the dial, later on top: other sounds, then urgent ones, then a name alert,
+    /// so speech from the same direction never covers "Your name".
+    var drawPriority: Int { isName ? 2 : isUrgent ? 1 : 0 }
     var direction: String { directionText ?? CueDirection.name(azimuthDeg) }
 
     /// "Voice · 4 m · Left" on a chip.
