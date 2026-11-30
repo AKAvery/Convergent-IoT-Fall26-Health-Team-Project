@@ -2,54 +2,67 @@ import Input
 import Models
 import SwiftUI
 
-/// "Pins / Your Halo devices" (design-refs/Devices.png).
+/// "My Pins" (design-refs/Halo-Pins): the four pins, how many are connected, then each pin.
 struct PinsView: View {
-    @State private var profileTab: ProfileTab?
-    @State private var pairing = false
     private let session = LiveSession.shared
 
+    private var connected: Int { session.ble.boxes.filter { $0.value.state == .connected }.count }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 20) {
-            HStack(alignment: .top) {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Pins").font(.largeTitle.bold())
-                    Text("Your Halo devices").foregroundStyle(Theme.secondaryText)
-                }
-                Spacer()
-                AvatarButton { profileTab = .feed }
-            }
-            ScrollView {
-                VStack(spacing: 18) {
-                    ForEach(BoxPosition.allCases, id: \.self) { box in
-                        PinRow(box: box, link: session.ble.boxes[box] ?? BoxLinkStatus(),
-                               streaming: session.status.streamingBox == box)
-                    }
-                    Text(session.summary)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                HaloHeader(title: "My Pins")
+
+                PinCluster().frame(height: 250).frame(maxWidth: .infinity)
+                VStack(spacing: 10) {
+                    Text("Halo Presence Pins")
+                        .font(Theme.display(30)).multilineTextAlignment(.center)
+                    ProgressView(value: Double(connected), total: 4)
+                        .tint(Theme.online)
+                        .frame(width: 110)
+                    Text("\(connected) \(connected == 1 ? "pin" : "pins") connected")
                         .font(.footnote)
-                        .foregroundStyle(Theme.secondaryText)
                 }
-            }
-            Button { pairing = true } label: {
-                Text("Pair New Pin")
-                    .font(.title3.bold())
+                .frame(maxWidth: .infinity)
+
+                ForEach(BoxPosition.allCases, id: \.self) { box in
+                    PinRow(box: box, link: session.ble.boxes[box] ?? BoxLinkStatus(),
+                           streaming: session.status.streamingBox == box)
+                }
+                Text(session.summary)
+                    .font(.footnote)
                     .foregroundStyle(Theme.secondaryText)
-                    .padding(.horizontal, 44).padding(.vertical, 14)
-                    .background(RoundedRectangle(cornerRadius: 18).fill(Theme.surfaceRaised))
             }
-            .buttonStyle(.plain)
-            .frame(maxWidth: .infinity)
+            .padding(.horizontal, 24)
+            .padding(.top, 12)
+            .padding(.bottom, 24)
         }
-        .padding(.horizontal, 24)
-        .padding(.top, 12)
-        .padding(.bottom, 20)
         .background(Theme.background)
         .foregroundStyle(Theme.text)
         .toolbar(.hidden, for: .navigationBar)
-        .navigationDestination(item: $profileTab) { ProfileView(initialTab: $0) }
         .onAppear { session.start() }
-        .fullScreenCover(isPresented: $pairing) {
-            SetupFlowView(onFinish: { pairing = false }, onCancel: { pairing = false })
+    }
+}
+
+/// The four pins floating in a cluster (drawn, not the render in the design).
+struct PinCluster: View {
+    private let pins: [(color: Color, x: CGFloat, y: CGFloat, angle: Double)] = [
+        (Color(white: 0.86), -70, -20, -35), (Color(red: 0.62, green: 0.78, blue: 0.68), 55, -75, 25),
+        (Color(white: 0.16), -10, 35, -20), (Color(red: 0.66, green: 0.62, blue: 0.86), 85, 30, 35),
+    ]
+
+    var body: some View {
+        ZStack {
+            ForEach(Array(pins.enumerated()), id: \.offset) { _, pin in
+                RoundedRectangle(cornerRadius: 34)
+                    .fill(LinearGradient(colors: [pin.color, pin.color.opacity(0.78)], startPoint: .top, endPoint: .bottom))
+                    .frame(width: 96, height: 124)
+                    .overlay(Capsule().fill(Theme.radar).frame(width: 3, height: 34).shadow(color: Theme.radar, radius: 5))
+                    .rotationEffect(.degrees(pin.angle))
+                    .offset(x: pin.x, y: pin.y)
+            }
         }
+        .accessibilityHidden(true)
     }
 }
 
@@ -74,7 +87,7 @@ struct PinRow: View {
                 .font(.title)
                 .foregroundStyle(link.state == .connected ? Theme.accent : Theme.secondaryText)
                 .frame(width: 56, height: 56)
-                .background(RoundedRectangle(cornerRadius: 12).fill(Theme.accentDim))
+                .background(Circle().fill(Theme.background.opacity(0.55)))
             VStack(alignment: .leading, spacing: 4) {
                 Text("\(box.rawValue.capitalized) pin").font(.headline)
                 Text(stateText).font(.subheadline).foregroundStyle(Theme.secondaryText)
@@ -91,7 +104,7 @@ struct PinRow: View {
                 .accessibilityLabel(link.lowBattery ? "Battery low" : "Battery OK")
         }
         .padding(10)
-        .card(radius: 18, stroke: (streaming ? Theme.accent : Theme.secondaryText).opacity(0.5))
+        .card(radius: 26, stroke: streaming ? Theme.accent.opacity(0.6) : .clear)
         .accessibilityElement(children: .combine)
     }
 }

@@ -14,6 +14,7 @@ enum SettingKey {
     static let profileTheme = "profileTheme"
     static let nameAlerts = "nameAlerts"       // Bool, default on
     static let pushAlerts = "pushAlerts"       // Bool, default on: notifications while the app is in the background
+    static let appearance = "appearance"       // "light", "dark" or "auto"; default dark
     static let nameList = "nameList"           // "Avery, Ave": names that trigger a name alert
     static let demoRecording = "demoRecording" // WAV in Documents to replay instead of the pins (demos)
     static let logTranscripts = "logTranscripts" // developer: log name-alert transcripts (off)

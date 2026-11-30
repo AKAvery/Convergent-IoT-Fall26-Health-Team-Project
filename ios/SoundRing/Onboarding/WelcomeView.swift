@@ -23,7 +23,7 @@ struct WelcomeView: View {
                 .padding(.vertical, 12)
 
             Text("See the sounds\naround you")
-                .font(.system(size: 32, weight: .bold))
+                .font(Theme.display(28))
                 .multilineTextAlignment(.center)
             Text("Halo turns sound into visual cues, so you always know what\u{2019}s happening around you and where it\u{2019}s coming from.")
                 .multilineTextAlignment(.center)
