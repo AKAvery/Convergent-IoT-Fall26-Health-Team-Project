@@ -8,6 +8,7 @@ struct SettingsView: View {
     @AppStorage(SettingKey.detectionSensitivity) private var detection = 0.45
     @AppStorage(SettingKey.alertSensitivity) private var alert = 0.75
     @AppStorage(SettingKey.wristbandHaptics) private var haptics = true
+    @AppStorage(SettingKey.pushAlerts) private var pushAlerts = true
     @AppStorage(SettingKey.showDistance) private var showDistance = true
     @AppStorage(SettingKey.detect(.urgent)) private var detectUrgent = true
     @AppStorage(SettingKey.detect(.traffic)) private var detectTraffic = true
@@ -55,6 +56,10 @@ struct SettingsView: View {
                     Divider().overlay(Theme.line)
                     iconToggle(symbol: "iphone.radiowaves.left.and.right", title: "Wristband haptics",
                                subtitle: "Pulse pattern by sound type", isOn: $haptics)
+                    Divider().overlay(Theme.line)
+                    iconToggle(symbol: "bell.badge.fill", title: "Notifications",
+                               subtitle: "Only sirens, alarms, glass, car horns, a baby crying, and your name, when the app is closed",
+                               isOn: $pushAlerts)
                     Divider().overlay(Theme.line)
                     iconToggle(symbol: "figure.stand", title: "Show distance labels",
                                subtitle: "Meters next to each recorded sound", isOn: $showDistance)
