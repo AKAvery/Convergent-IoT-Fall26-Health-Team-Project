@@ -7,6 +7,26 @@ struct PinsView: View {
     @State private var profileTab: ProfileTab?
     @State private var pairing = false
     private let session = LiveSession.shared
+    /// The scripted demo's pins; nil = the real ones.
+    var demoLinks: [BoxPosition: BoxLinkStatus]?
+    var demoStreaming: BoxPosition?
+    var demoSummary: String?
+
+    init(demoLinks: [BoxPosition: BoxLinkStatus]? = nil, demoStreaming: BoxPosition? = nil,
+         demoSummary: String? = nil) {
+        self.demoLinks = demoLinks
+        self.demoStreaming = demoStreaming
+        self.demoSummary = demoSummary
+    }
+
+    private func link(_ box: BoxPosition) -> BoxLinkStatus {
+        if let demoLinks { return demoLinks[box] ?? BoxLinkStatus() }
+        return session.ble.boxes[box] ?? BoxLinkStatus()
+    }
+
+    private func isStreaming(_ box: BoxPosition) -> Bool {
+        demoLinks != nil ? demoStreaming == box : session.status.streamingBox == box
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
@@ -21,10 +41,9 @@ struct PinsView: View {
             ScrollView {
                 VStack(spacing: 18) {
                     ForEach(BoxPosition.allCases, id: \.self) { box in
-                        PinRow(box: box, link: session.ble.boxes[box] ?? BoxLinkStatus(),
-                               streaming: session.status.streamingBox == box)
+                        PinRow(box: box, link: link(box), streaming: isStreaming(box))
                     }
-                    Text(session.summary)
+                    Text(demoSummary ?? session.summary)
                         .font(.footnote)
                         .foregroundStyle(Theme.secondaryText)
                 }
@@ -46,7 +65,7 @@ struct PinsView: View {
         .foregroundStyle(Theme.text)
         .toolbar(.hidden, for: .navigationBar)
         .navigationDestination(item: $profileTab) { ProfileView(initialTab: $0) }
-        .onAppear { session.start() }
+        .onAppear { if demoLinks == nil { session.start() } }
         .fullScreenCover(isPresented: $pairing) {
             SetupFlowView(onFinish: { pairing = false }, onCancel: { pairing = false })
         }

@@ -11,6 +11,8 @@ final class LiveModel {
 
 struct LiveView: View {
     var source: any CueSource = LiveCueSource()
+    /// Replaces the pins line under the title (the scripted demo).
+    var summaryOverride: String? = nil
     private let session = LiveSession.shared
     @State private var model = LiveModel()
     @State private var filter: LiveFilter = .all
@@ -20,6 +22,11 @@ struct LiveView: View {
     @AppStorage(SettingKey.detect(.speech)) private var detectSpeech = true
     @AppStorage(SettingKey.detect(.ambient)) private var detectAmbient = true
     @AppStorage(SettingKey.mutedSounds) private var mutedSounds = ""
+
+    init(source: any CueSource = LiveCueSource(), summaryOverride: String? = nil) {
+        self.source = source
+        self.summaryOverride = summaryOverride
+    }
 
     /// Settings "Sounds to detect" and "Filter sounds" first, then this screen's filter.
     private var visible: [SoundCue] {
@@ -56,7 +63,7 @@ struct LiveView: View {
                             .foregroundStyle(Theme.accent)
                             .accessibilityHidden(true)
                     }
-                    Text(session.summary)
+                    Text(summaryOverride ?? session.summary)
                         .font(.footnote)
                         .foregroundStyle(Theme.secondaryText)
                 }
