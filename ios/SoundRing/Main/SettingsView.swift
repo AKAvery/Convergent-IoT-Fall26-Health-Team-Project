@@ -14,6 +14,7 @@ struct SettingsView: View {
     @AppStorage(SettingKey.detect(.speech)) private var detectSpeech = true
     @AppStorage(SettingKey.detect(.ambient)) private var detectAmbient = true
     @AppStorage(SettingKey.mutedSounds) private var mutedSounds = ""
+    @State private var scriptedDemo = false
 
     var body: some View {
         ScrollView {
@@ -60,6 +61,26 @@ struct SettingsView: View {
                                subtitle: "Meters next to each recorded sound", isOn: $showDistance)
                 }
                 .card()
+
+                Text("Scripted demo").foregroundStyle(Theme.secondaryText).padding(.top, 8)
+                Button { scriptedDemo = true } label: {
+                    HStack(spacing: 14) {
+                        Image(systemName: "play.rectangle.fill")
+                            .font(.title2)
+                            .foregroundStyle(Theme.accent)
+                            .frame(width: 36)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Run scripted demo").font(.headline)
+                            Text("Mock presentation only: a fixed 60 s timeline, nothing is detected. Hold to stop.")
+                                .font(.footnote).foregroundStyle(Theme.secondaryText)
+                        }
+                        Spacer()
+                    }
+                    .padding(.horizontal, 16).padding(.vertical, 12)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .card()
             }
             .padding(.horizontal, 20)
             .padding(.top, 12)
@@ -71,6 +92,9 @@ struct SettingsView: View {
         .onReceive(NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification)
             .debounce(for: .seconds(1), scheduler: DispatchQueue.main)) { _ in SettingsSync.push() }
         .onDisappear { SettingsSync.push() }
+        .fullScreenCover(isPresented: $scriptedDemo) {
+            ScriptedDemoView { scriptedDemo = false }
+        }
     }
 
     /// On = this sound shows up; off = it's muted.

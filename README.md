@@ -15,6 +15,7 @@ disagrees with it, this file wins and the other doc needs updating (see
 |---|---|
 | [`docs/architecture.md`](docs/architecture.md) | **Start here.** The layers, the tech stack and where data goes, with a diagram |
 | [`docs/body-boxes-plan.md`](docs/body-boxes-plan.md) | How the boxes work out direction from loudness |
+| [`docs/status.md`](docs/status.md) | **What's built and what's not**, stage by stage. Plan from it |
 | [`docs/team-plan.md`](docs/team-plan.md) | Who builds what, week by week, and the contracts between lanes |
 | [`docs/hardware-bom.md`](docs/hardware-bom.md) | Parts list for the 4 boxes |
 
@@ -107,22 +108,38 @@ Owners and deadlines are in `docs/team-plan.md`.
 | `ml/` | The trained sound classifier and the training code that built it (we won't retrain). See `ml/README.md`. |
 | `pi/` | Earlier hat-mounted Raspberry Pi prototype. Its classifier code (thresholds, persistence) is what the iPhone app ports. |
 | `docs/` | `architecture.md`, `body-boxes-plan.md`, `team-plan.md`, `hardware-bom.md`, the data-flow diagram, older mockups and the project PDF |
-| `firmware/`, `ios/`, `firebase/` | To be created; see the repo layout in `docs/team-plan.md`. |
+| `ios/` | The iPhone app (`SoundRing`) and its Swift package `Packages/SoundRingKit`. |
+| `firmware/` | Code for the body boxes (PlatformIO), plus `tools/box_listen.py` for testing a box from a Mac. |
+| `firebase/` | To be created; see the repo layout in `docs/team-plan.md`. |
+
+## Setup after cloning
+
+**iPhone app** (needs Xcode 16+ and Homebrew). The Xcode project and the TensorFlow Lite
+library are not checked in, so make them once per checkout:
+
+```sh
+brew install xcodegen
+ios/scripts/fetch_tflite.sh          # downloads TensorFlow Lite (~80 MB) into SoundRingKit/Vendor/
+cd ios && xcodegen generate          # makes SoundRing.xcodeproj from project.yml
+open SoundRing.xcodeproj
+```
+
+Run `xcodegen generate` again after you pull changes to `ios/project.yml` or add files.
+
+**Python** (`ml/`, `demo/`, `firmware/tools/`), Python 3.12:
+
+```sh
+python3.12 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+**Firmware:** PlatformIO fetches the libraries listed in `firmware/platformio.ini` itself.
+**Raspberry Pi:** see `pi/README.md`.
 
 ## Status
 
-- [x] Sound classifier: 13 classes, multi-label, 93.8% on held-out data, noise/overlap augmentation
-- [x] Laptop live demo (`demo/`)
-- [x] Architecture and team plan (`docs/architecture.md`, `docs/team-plan.md`)
-- [x] Parts ordered for 4 boxes plus spares (`docs/hardware-bom.md`)
-- [ ] Body-shadow test: 2 boxes, chest and back, the box facing a clap reads ≥ 6 dB louder
-- [ ] iPhone app on fake sounds: live view, filters, settings
-- [ ] YAMNet + head running inside the iPhone app on a `.wav` file
-- [ ] Preprocessing on the phone: quiet level, direction, loudest-box switching
-- [ ] Firebase: auth, settings sync, history
-- [ ] 4 boxes over Bluetooth into the phone
-- [ ] Cases with clips, battery-life test
-- [ ] Watch app (later)
+What's done and what's not, stage by stage: **[`docs/status.md`](docs/status.md)**. That file
+is the ground truth for build status; tick items there as they land.
 
 ## Docs that need reconciling
 
