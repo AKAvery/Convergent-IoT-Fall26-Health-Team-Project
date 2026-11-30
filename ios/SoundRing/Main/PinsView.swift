@@ -5,13 +5,33 @@ import SwiftUI
 /// "My Pins" (design-refs/Halo-Pins): the four pins, how many are connected, then each pin.
 struct PinsView: View {
     private let session = LiveSession.shared
+    /// The scripted demo's pins; nil = the real ones.
+    var demoLinks: [BoxPosition: BoxLinkStatus]?
+    var demoStreaming: BoxPosition?
+    var demoSummary: String?
 
-    private var connected: Int { session.ble.boxes.filter { $0.value.state == .connected }.count }
+    init(demoLinks: [BoxPosition: BoxLinkStatus]? = nil, demoStreaming: BoxPosition? = nil,
+         demoSummary: String? = nil) {
+        self.demoLinks = demoLinks
+        self.demoStreaming = demoStreaming
+        self.demoSummary = demoSummary
+    }
+
+    private func link(_ box: BoxPosition) -> BoxLinkStatus {
+        if let demoLinks { return demoLinks[box] ?? BoxLinkStatus() }
+        return session.ble.boxes[box] ?? BoxLinkStatus()
+    }
+
+    private func isStreaming(_ box: BoxPosition) -> Bool {
+        demoLinks != nil ? demoStreaming == box : session.status.streamingBox == box
+    }
+
+    private var connected: Int { BoxPosition.allCases.filter { link($0).state == .connected }.count }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                HaloHeader(title: "My Pins")
+                HaloHeader(title: "My Pins", connectedOverride: demoLinks == nil ? nil : connected > 0)
 
                 PinCluster().frame(height: 250).frame(maxWidth: .infinity)
                 VStack(spacing: 10) {
@@ -26,10 +46,9 @@ struct PinsView: View {
                 .frame(maxWidth: .infinity)
 
                 ForEach(BoxPosition.allCases, id: \.self) { box in
-                    PinRow(box: box, link: session.ble.boxes[box] ?? BoxLinkStatus(),
-                           streaming: session.status.streamingBox == box)
+                    PinRow(box: box, link: link(box), streaming: isStreaming(box))
                 }
-                Text(session.summary)
+                Text(demoSummary ?? session.summary)
                     .font(.footnote)
                     .foregroundStyle(Theme.secondaryText)
             }
@@ -40,7 +59,7 @@ struct PinsView: View {
         .background(Theme.background)
         .foregroundStyle(Theme.text)
         .toolbar(.hidden, for: .navigationBar)
-        .onAppear { session.start() }
+        .onAppear { if demoLinks == nil { session.start() } }
     }
 }
 

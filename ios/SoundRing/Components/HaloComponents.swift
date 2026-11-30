@@ -34,11 +34,15 @@ struct CircleIcon: View {
 struct HaloHeader: View {
     let title: String
     var subtitle: String?
+    /// The scripted demo's pins state for the green dot; nil = the real pins.
+    var connectedOverride: Bool?
     @Environment(\.goHome) private var goHome
     @State private var pairing = false
     private let session = LiveSession.shared
 
-    private var connected: Bool { session.ble.boxes.values.contains { $0.state == .connected } }
+    private var connected: Bool {
+        connectedOverride ?? session.ble.boxes.values.contains { $0.state == .connected }
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {

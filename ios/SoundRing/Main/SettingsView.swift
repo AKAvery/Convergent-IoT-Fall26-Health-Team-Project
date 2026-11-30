@@ -31,6 +31,18 @@ struct SettingsView: View {
     @AppStorage(SettingKey.detect(.ambient)) private var detectAmbient = true
     @AppStorage(SettingKey.mutedSounds) private var mutedSounds = ""
     @State private var search = ""
+    @State private var scriptedDemo = false
+    /// Scripted demo: shows these "Auditory triggers" instead of the saved ones (nothing is saved).
+    var scriptedGroups: [CueGroup: Bool]?
+
+    init(scriptedGroups: [CueGroup: Bool]? = nil) {
+        self.scriptedGroups = scriptedGroups
+    }
+
+    private func groupBinding(_ group: CueGroup, _ saved: Binding<Bool>) -> Binding<Bool> {
+        guard let scriptedGroups else { return saved }
+        return .constant(scriptedGroups[group] ?? true)
+    }
 
     private var matchingSounds: [SoundLabel] {
         let q = search.trimmingCharacters(in: .whitespaces).lowercased()
@@ -40,9 +52,10 @@ struct SettingsView: View {
     }
 
     var body: some View {
+        ScrollViewReader { proxy in
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                HaloHeader(title: "Settings")
+                HaloHeader(title: "Settings", connectedOverride: scriptedGroups == nil ? nil : true)
 
                 HStack(spacing: 10) {
                     Image(systemName: "magnifyingglass").font(.title3)
@@ -67,15 +80,16 @@ struct SettingsView: View {
                 }
                 HaloSlider(value: $detection, title: "Detection sensitivity")
 
-                heading("Auditory triggers")
+                heading("Auditory triggers").id("triggers")
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
-                    groupToggle(.urgent, $detectUrgent)
-                    groupToggle(.traffic, $detectTraffic)
-                    groupToggle(.speech, $detectSpeech)
-                    groupToggle(.ambient, $detectAmbient)
+                    groupToggle(.urgent, groupBinding(.urgent, $detectUrgent))
+                    groupToggle(.traffic, groupBinding(.traffic, $detectTraffic))
+                    groupToggle(.speech, groupBinding(.speech, $detectSpeech))
+                    groupToggle(.ambient, groupBinding(.ambient, $detectAmbient))
                 }
                 .padding(10)
                 .background(RoundedRectangle(cornerRadius: 24).fill(Theme.surface))
+                .animation(.default, value: scriptedGroups)
 
                 heading("Filter sounds")
                 VStack(spacing: 0) {
@@ -117,10 +131,31 @@ struct SettingsView: View {
                                subtitle: "Meters next to each recorded sound", isOn: $showDistance)
                 }
                 .card()
+
+                heading("Scripted demo")
+                Button { scriptedDemo = true } label: {
+                    HStack(spacing: 14) {
+                        Image(systemName: "play.rectangle.fill")
+                            .font(.title3)
+                            .frame(width: 36)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Run scripted demo").font(.headline)
+                            Text("Mock presentation only: a fixed 60 s timeline, nothing is detected. Hold to stop.")
+                                .font(.footnote).foregroundStyle(Theme.secondaryText)
+                        }
+                        Spacer()
+                    }
+                    .padding(.horizontal, 16).padding(.vertical, 12)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .card()
             }
             .padding(.horizontal, 24)
             .padding(.top, 12)
             .padding(.bottom, 24)
+        }
+        .onAppear { if scriptedGroups != nil { proxy.scrollTo("triggers", anchor: .top) } }
         }
         .background(Theme.background)
         .foregroundStyle(Theme.text)
@@ -128,6 +163,9 @@ struct SettingsView: View {
         .onReceive(NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification)
             .debounce(for: .seconds(1), scheduler: DispatchQueue.main)) { _ in SettingsSync.push() }
         .onDisappear { SettingsSync.push() }
+        .fullScreenCover(isPresented: $scriptedDemo) {
+            ScriptedDemoView { scriptedDemo = false }
+        }
     }
 
     private func heading(_ text: String) -> some View {
