@@ -5,7 +5,14 @@ import SwiftUI
 /// Settings, pins, history and name alerts stay on the iPhone.
 @main
 struct SoundRingWatchApp: App {
-    @State private var feed = WatchFeed()
+    @State private var feed: WatchFeed
+    @State private var phone: PhoneLink
+
+    init() {
+        let feed = WatchFeed()
+        _feed = State(initialValue: feed)
+        _phone = State(initialValue: PhoneLink(feed: feed))
+    }
 
     var body: some Scene {
         WindowGroup {
@@ -19,7 +26,10 @@ struct SoundRingWatchApp: App {
                 .watchPagingStyle()
             }
             .preferredColorScheme(.dark)
-            .task { await feed.playDemo() }
+            .task {
+                phone.activate()
+                await feed.watchForSilence()
+            }
         }
     }
 }

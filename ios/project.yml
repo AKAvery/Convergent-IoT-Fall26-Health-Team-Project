@@ -23,6 +23,8 @@ targets:
         product: Names
       - package: SoundRingKit
         product: Cloud
+      # The watch app rides inside the iPhone app, which makes them companions for WatchConnectivity.
+      - target: SoundRingWatch
     info:
       path: SoundRing/Info.plist
       properties:
@@ -46,8 +48,9 @@ targets:
         CURRENT_PROJECT_VERSION: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: ""   # no app icon in the designs yet
   # Watch app (design-refs/Watch_45mm.png). Shares SoundRing/Shared with the iPhone app.
-  # Not embedded in the iPhone app yet: embedding makes Xcode require the watchOS runtime just to
-  # run the iPhone app. Run it on its own with the SoundRingWatch scheme.
+  # Embedded in the iPhone app (see SoundRing's dependencies): without that, WatchConnectivity says
+  # the watch app isn't installed and the live sounds never arrive. So building the iPhone app now
+  # needs the watchOS platform too (Xcode > Settings > Components).
   SoundRingWatch:
     type: application
     platform: watchOS
@@ -64,7 +67,7 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: Halo
         INFOPLIST_KEY_WKCompanionAppBundleIdentifier: edu.utexas.convergent.soundring
-        # Single-target SwiftUI watch app that installs and runs without the iPhone app embedding it.
+        # Single-target SwiftUI watch app; the iPhone app also carries it for WatchConnectivity.
         INFOPLIST_KEY_WKApplication: YES
         INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp: YES
         PRODUCT_BUNDLE_IDENTIFIER: edu.utexas.convergent.soundring.watchkitapp

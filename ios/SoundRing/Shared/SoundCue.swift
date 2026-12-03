@@ -2,7 +2,7 @@ import Models
 import SwiftUI
 
 /// The four sound groups the screens use (Home "Today's Feed", Settings "Sounds to detect").
-enum CueGroup: String, CaseIterable, Identifiable, Sendable {
+enum CueGroup: String, CaseIterable, Identifiable, Codable, Sendable {
     case urgent, traffic, speech, ambient
     var id: Self { self }
 
@@ -19,7 +19,7 @@ enum CueGroup: String, CaseIterable, Identifiable, Sendable {
 }
 
 /// One sound as the screens draw it: a chip on the dial, an arc in its direction, the Live card.
-struct SoundCue: Identifiable, Equatable, Sendable {
+struct SoundCue: Identifiable, Equatable, Codable, Sendable {
     let id: String
     var title: String
     var kind: String? = nil              // e.g. "Voice", shown before the distance

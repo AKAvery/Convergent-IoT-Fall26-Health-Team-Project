@@ -8,7 +8,7 @@ struct WatchNowView: View {
     var body: some View {
         VStack(spacing: 4) {
             WatchDial(cues: feed.cues, primaryID: feed.primary?.id)
-            PrimaryLabel(cue: feed.primary)
+            PrimaryLabel(cue: feed.primary, phoneConnected: feed.phoneConnected)
         }
         .padding(.horizontal, 4)
     }
@@ -63,9 +63,10 @@ struct WatchDial: View {
     }
 }
 
-/// "Car horn" / "Front-right", or "All quiet".
+/// "Car horn" / "Front-right", "All quiet", or "Open Halo / on your iPhone" when the phone isn't sending.
 private struct PrimaryLabel: View {
     let cue: SoundCue?
+    let phoneConnected: Bool
 
     var body: some View {
         VStack(spacing: 0) {
@@ -76,11 +77,18 @@ private struct PrimaryLabel: View {
                 Text(cue.direction)
                     .font(.footnote)
                     .foregroundStyle(Theme.secondaryText)
-            } else {
+            } else if phoneConnected {
                 Text("All quiet")
                     .font(.headline)
                     .foregroundStyle(Theme.secondaryText)
                 Text(" ").font(.footnote)   // keeps the dial from jumping
+            } else {
+                Text("Open Halo")
+                    .font(.headline)
+                    .foregroundStyle(Theme.secondaryText)
+                Text("on your iPhone")
+                    .font(.footnote)
+                    .foregroundStyle(Theme.secondaryText)
             }
         }
         .lineLimit(1)

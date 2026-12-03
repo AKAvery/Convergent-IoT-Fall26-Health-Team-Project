@@ -98,6 +98,7 @@ final class LiveSession {
                 for await snapshot in engine.activeEvents {
                     self?.events = snapshot
                     self?.saveFinished(snapshot)
+                    self?.publishToWatch()
                 }
             })
             let names = nameFeed
@@ -109,6 +110,13 @@ final class LiveSession {
                         speechEnds = st.speechEnds
                         names.speechEnded()
                     }
+                }
+            })
+            // Name alerts expire, and the watch needs a heartbeat even when nothing changes.
+            tasks.append(Task { [weak self] in
+                while !Task.isCancelled {
+                    self?.publishToWatch()
+                    try? await Task.sleep(for: .milliseconds(500))
                 }
             })
             let feed = nameFeed
@@ -187,7 +195,15 @@ final class LiveSession {
         let az = status.azimuthDeg
         nameAlerts.insert(NameAlert(text: heard.text, azimuthDeg: az, at: heard.at), at: 0)
         nameAlerts.removeAll { Date().timeIntervalSince($0.at) > NameAlert.showS }
+        publishToWatch()
     }
+
+    /// What the Live screen and the Watch show: the newest name alert first, then active sounds.
+    var cues: [SoundCue] {
+        activeNameAlerts.prefix(1).map(SoundCue.init(name:)) + events.filter(\.isActive).map(SoundCue.init(event:))
+    }
+
+    private func publishToWatch() { WatchLink.shared.publish(cues) }
 
     /// Name alerts still on screen.
     var activeNameAlerts: [NameAlert] {
@@ -223,8 +239,7 @@ struct LiveCueSource: CueSource {
                 let session = LiveSession.shared
                 session.start()
                 while !Task.isCancelled {
-                    let names = session.activeNameAlerts.prefix(1).map(SoundCue.init(name:))
-                    continuation.yield(names + session.events.filter(\.isActive).map(SoundCue.init(event:)))
+                    continuation.yield(session.cues)
                     try? await Task.sleep(for: .milliseconds(100))
                 }
                 continuation.finish()

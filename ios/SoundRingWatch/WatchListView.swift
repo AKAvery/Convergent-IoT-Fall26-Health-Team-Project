@@ -7,7 +7,7 @@ struct WatchListView: View {
     var body: some View {
         List {
             if feed.cues.isEmpty {
-                Text("All quiet")
+                Text(feed.phoneConnected ? "All quiet" : "Open Halo on your iPhone")
                     .foregroundStyle(Theme.secondaryText)
                     .listRowBackground(Color.clear)
             }
