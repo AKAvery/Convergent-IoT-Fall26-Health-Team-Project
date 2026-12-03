@@ -1,8 +1,9 @@
 import Foundation
 import Models
 
-/// Decides which sounds are worth a push notification. Pure logic (no UserNotifications import),
-/// so it is unit-tested. The rules, in the order they are checked (docs/notifications.md):
+/// Decides which sounds are worth an alert: a push notification, or a vibration pattern while
+/// the app is open (AlertHaptics). Pure logic (no UserNotifications import), so it is unit-tested.
+/// The rules, in the order they are checked (docs/notifications.md):
 ///
 /// 1. Only things you'd want to be interrupted for: the urgent labels (siren, alarm, car horn,
 ///    glass breaking), a baby crying, and someone saying your name. Dogs, knocks, appliances,
@@ -49,13 +50,12 @@ public struct NotificationPolicy: Sendable {
 
     public init(tuning: Tuning = Tuning()) { self.tuning = tuning }
 
-    /// Call on every event snapshot. Returns the pushes to send now (usually none).
-    /// `appInForeground`: the Live screen already shows everything, so nothing is pushed.
-    public mutating func evaluate(events: [SoundEvent], muted: Set<SoundLabel>,
-                                  appInForeground: Bool, now: Date) -> [Decision] {
+    /// Call on every event snapshot. Returns the alerts to give now (usually none). The caller
+    /// picks how: a vibration pattern while the app is open, a notification when it isn't. The
+    /// cool-downs are shared, so a sound felt in the app isn't pushed again a moment later.
+    public mutating func evaluate(events: [SoundEvent], muted: Set<SoundLabel>, now: Date) -> [Decision] {
         // Forget events that have left the snapshot.
         notifiedEvents.formIntersection(events.map(\.id))
-        guard !appInForeground else { return [] }
 
         var out: [Decision] = []
         for e in events where e.isActive && !notifiedEvents.contains(e.id) {
@@ -74,9 +74,8 @@ public struct NotificationPolicy: Sendable {
 
     /// Someone said the wearer's name. Urgent style (it is meant for them, right now), with
     /// its own short cool-down and no repeat while they keep talking.
-    public mutating func evaluateName(azimuthDeg: Float?, appInForeground: Bool, now: Date) -> Decision? {
-        guard !appInForeground else { return nil }
-        return admit(.name, urgent: true, azimuth: azimuthDeg, now: now)
+    public mutating func evaluateName(azimuthDeg: Float?, now: Date) -> Decision? {
+        admit(.name, urgent: true, azimuth: azimuthDeg, now: now)
     }
 
     private mutating func admit(_ kind: Kind, urgent: Bool, azimuth: Float?, now: Date) -> Decision? {
@@ -101,12 +100,12 @@ public struct NotificationPolicy: Sendable {
     /// "in front of you", "behind you", "to your left", "to your right", or "nearby" (no direction).
     /// Azimuth: 0 = front, 90 = right, 180 = behind, 270 = left (see Azimuth).
     public static func directionPhrase(_ azimuthDeg: Float?) -> String {
-        guard let a = azimuthDeg else { return "nearby" }
-        switch Azimuth.normalized(a) {
-        case 315..<360, 0..<45: return "in front of you"
-        case 45..<135: return "to your right"
-        case 135..<225: return "behind you"
-        default: return "to your left"
+        switch AlertDirection(azimuthDeg: azimuthDeg) {
+        case .front: "in front of you"
+        case .right: "to your right"
+        case .back: "behind you"
+        case .left: "to your left"
+        case nil: "nearby"
         }
     }
 }

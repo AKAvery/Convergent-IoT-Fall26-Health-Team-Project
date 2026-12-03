@@ -106,8 +106,9 @@ struct SettingsView: View {
                     }
                     .padding(16)
                     Divider().overlay(Theme.line)
-                    iconToggle(symbol: "iphone.radiowaves.left.and.right", title: "Wristband haptics",
-                               subtitle: "Pulse pattern by sound type", isOn: $haptics)
+                    iconToggle(symbol: "iphone.radiowaves.left.and.right", title: "Vibration patterns",
+                               subtitle: "A different buzz for danger, a baby and your name, while Halo is open",
+                               isOn: $haptics)
                     Divider().overlay(Theme.line)
                     iconToggle(symbol: "bell.badge.fill", title: "Notifications",
                                subtitle: "Only sirens, alarms, glass, car horns, a baby crying, and your name, when the app is closed",
@@ -117,6 +118,10 @@ struct SettingsView: View {
                                subtitle: "Meters next to each recorded sound", isOn: $showDistance)
                 }
                 .card()
+                NavigationLink { VibrationLabView() } label: {
+                    MenuRow(symbol: "waveform.path", title: "Vibration Lab: feel and test the patterns")
+                }
+                .buttonStyle(.plain)
             }
             .padding(.horizontal, 24)
             .padding(.top, 12)

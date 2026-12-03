@@ -8,6 +8,7 @@ enum SettingKey {
     static let detectionSensitivity = "detectionSensitivity"   // 0...1
     static let alertSensitivity = "alertSensitivity"           // 0...1
     static let wristbandHaptics = "wristbandHaptics"
+    static let hapticScheme = "hapticScheme"   // HapticScheme raw value: how urgent alerts buzz the direction
     static let showDistance = "showDistance"
     static let profileName = "profileName"
     static let profileBio = "profileBio"

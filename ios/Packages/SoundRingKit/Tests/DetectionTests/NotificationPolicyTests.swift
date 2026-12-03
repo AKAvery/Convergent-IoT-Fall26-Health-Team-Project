@@ -14,8 +14,8 @@ private func event(_ label: SoundLabel, conf: Float = 0.9, age: Double = 1, now:
 }
 
 private func run(_ p: inout NotificationPolicy, _ events: [SoundEvent], at now: Date = t0,
-                 muted: Set<SoundLabel> = [], foreground: Bool = false) -> [NotificationPolicy.Decision] {
-    p.evaluate(events: events, muted: muted, appInForeground: foreground, now: now)
+                 muted: Set<SoundLabel> = []) -> [NotificationPolicy.Decision] {
+    p.evaluate(events: events, muted: muted, now: now)
 }
 
 @Suite struct NotificationPolicyTests {
@@ -38,10 +38,15 @@ private func run(_ p: inout NotificationPolicy, _ events: [SoundEvent], at now: 
         #expect(run(&p, [event(.siren)], muted: [.siren]).isEmpty)
     }
 
-    @Test func foregroundNeverPushes() {
+    @Test func anAlertGivenInTheAppIsNotRepeatedWhenTheAppCloses() {
+        // The policy no longer knows about foreground: one decision, however it is presented
+        // (a vibration in the app, a push outside it), and the cool-down covers both.
         var p = NotificationPolicy()
-        #expect(run(&p, [event(.siren)], foreground: true).isEmpty)
-        #expect(p.evaluateName(azimuthDeg: 0, appInForeground: true, now: t0) == nil)
+        let siren = event(.siren)
+        #expect(run(&p, [siren]).count == 1)                                  // felt in the app
+        #expect(run(&p, [event(.siren)], at: t0.addingTimeInterval(5)).isEmpty) // app closed, same siren
+        #expect(p.evaluateName(azimuthDeg: 0, now: t0)?.kind == .name)
+        #expect(p.evaluateName(azimuthDeg: 0, now: t0.addingTimeInterval(5)) == nil)
     }
 
     @Test func lowConfidenceAndTooBriefDoNotPush() {
@@ -92,9 +97,9 @@ private func run(_ p: inout NotificationPolicy, _ events: [SoundEvent], at now: 
 
     @Test func nameIsPushedWithACooldown() {
         var p = NotificationPolicy()
-        #expect(p.evaluateName(azimuthDeg: 90, appInForeground: false, now: t0)?.kind == .name)
-        #expect(p.evaluateName(azimuthDeg: 90, appInForeground: false, now: t0.addingTimeInterval(5)) == nil)
-        #expect(p.evaluateName(azimuthDeg: 90, appInForeground: false, now: t0.addingTimeInterval(25)) != nil)
+        #expect(p.evaluateName(azimuthDeg: 90, now: t0)?.kind == .name)
+        #expect(p.evaluateName(azimuthDeg: 90, now: t0.addingTimeInterval(5)) == nil)
+        #expect(p.evaluateName(azimuthDeg: 90, now: t0.addingTimeInterval(25)) != nil)
     }
 
     @Test func directionWords() {

@@ -23,6 +23,12 @@ targets:
         product: Names
       - package: SoundRingKit
         product: Cloud
+    # Time Sensitive: urgent alerts (.timeSensitive) break through Focus. Without the entitlement
+    # iOS quietly treats them as normal notifications.
+    entitlements:
+      path: SoundRing/SoundRing.entitlements
+      properties:
+        com.apple.developer.usernotifications.time-sensitive: true
     info:
       path: SoundRing/Info.plist
       properties:

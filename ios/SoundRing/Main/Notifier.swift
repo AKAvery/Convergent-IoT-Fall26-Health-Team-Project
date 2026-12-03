@@ -4,8 +4,9 @@ import Models
 import UIKit
 import UserNotifications
 
-/// Sends the push notifications `NotificationPolicy` approves. The policy decides *whether*; this
-/// only asks permission, checks the app is in the background, and builds the message.
+/// Gives the alerts `NotificationPolicy` approves. The policy decides *whether*; this decides *how*:
+/// with the app on screen, a vibration pattern (HapticPlayer, Settings → Vibration patterns); with it
+/// in the background, a push notification (Settings → Notifications).
 /// One notification per kind of sound (the request id is the kind), so a re-fire replaces the
 /// banner instead of stacking a second one.
 @MainActor
@@ -15,7 +16,7 @@ final class Notifier {
     private var policy = NotificationPolicy()
     private let center = UNUserNotificationCenter.current()
 
-    private var enabled: Bool {
+    private var pushEnabled: Bool {
         UserDefaults.standard.object(forKey: SettingKey.pushAlerts) as? Bool ?? true
     }
 
@@ -27,18 +28,20 @@ final class Notifier {
     }
 
     func eventsChanged(_ events: [SoundEvent]) {
-        guard enabled else { return }
         let muted = MutedSounds.parse(UserDefaults.standard.string(forKey: SettingKey.mutedSounds) ?? "")
-        for d in policy.evaluate(events: events, muted: muted, appInForeground: inForeground, now: Date()) {
-            send(d)
-        }
+        for d in policy.evaluate(events: events, muted: muted, now: Date()) { deliver(d) }
     }
 
     func nameHeard(azimuthDeg: Float?) {
-        guard enabled,
-              let d = policy.evaluateName(azimuthDeg: azimuthDeg, appInForeground: inForeground, now: Date())
-        else { return }
-        send(d)
+        if let d = policy.evaluateName(azimuthDeg: azimuthDeg, now: Date()) { deliver(d) }
+    }
+
+    private func deliver(_ d: NotificationPolicy.Decision) {
+        if inForeground {
+            HapticPlayer.shared.alert(d.kind, azimuthDeg: d.azimuthDeg)
+        } else if pushEnabled {
+            send(d)
+        }
     }
 
     private func send(_ d: NotificationPolicy.Decision) {
