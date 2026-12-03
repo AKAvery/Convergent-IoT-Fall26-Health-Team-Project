@@ -18,6 +18,7 @@ enum SettingKey {
     static let nameList = "nameList"           // "Avery, Ave": names that trigger a name alert
     static let demoRecording = "demoRecording" // WAV in Documents to replay instead of the pins (demos)
     static let logTranscripts = "logTranscripts" // developer: log name-alert transcripts (off)
+    static let cardinalDirections = "cardinalDirections" // Bool, default off: arrows only front/back/left/right
 
     static let mutedSounds = "mutedSounds"     // "siren,dog": SoundLabel raw values hidden from Live
 

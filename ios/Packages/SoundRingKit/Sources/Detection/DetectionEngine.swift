@@ -85,6 +85,9 @@ public actor DetectionEngine: SoundEventSource {
         (audioFrames, audioOut) = AsyncStream.makeStream(bufferingPolicy: .bufferingNewest(250))
     }
 
+    /// Settings > "4 directions only": arrows point at one box instead of in between.
+    public func setCardinalOnly(_ on: Bool) { direction.setCardinalOnly(on) }
+
     /// Runs until the task is cancelled or the source finishes.
     public func run() async {
         // All-boxes mode: ask every box for audio up front. A box that connects later starts as

@@ -37,6 +37,7 @@ final class LiveSession {
     private var nameTask: Task<Void, Never>?
     private var nameListener: AnyObject?       // a NameListener (iOS 26+)
     private var file: WavFileBoxSource?
+    private var engine: DetectionEngine?
     private var tasks: [Task<Void, Never>] = []
 
     /// The recording `.demoFile` plays: `demoRecording` (a WAV in the app's Documents folder) if
@@ -92,7 +93,11 @@ final class LiveSession {
             }
             // .allBoxes: every box streams and gets its own detector, so overlapping sounds each
             // keep their own arrow (docs/multi-sound.md). Use .loudestBox to save Bluetooth/battery.
-            let engine = DetectionEngine(source: source, classifier: classifier, rules: rules, mode: .allBoxes)
+            var direction = DirectionConfig()
+            direction.cardinalOnly = UserDefaults.standard.bool(forKey: SettingKey.cardinalDirections)
+            let engine = DetectionEngine(source: source, classifier: classifier, rules: rules,
+                                         direction: direction, mode: .allBoxes)
+            self.engine = engine
             tasks.append(Task.detached { await engine.run() })
             tasks.append(Task { [weak self] in
                 for await snapshot in engine.activeEvents {
@@ -136,8 +141,16 @@ final class LiveSession {
         tasks = []
         bleSource = nil
         file = nil
+        engine = nil
         running = false
         events = []
+    }
+
+    /// Settings > "4 directions only" changed: takes effect on the next arrow, no restart.
+    func updateDirectionMode() {
+        let on = UserDefaults.standard.bool(forKey: SettingKey.cardinalDirections)
+        guard let engine else { return }
+        Task { await engine.setCardinalOnly(on) }
     }
 
     /// (Re)starts name alerts from Settings: on when the switch is on and at least one name is

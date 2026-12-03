@@ -15,6 +15,11 @@ public struct DirectionConfig: Sendable {
     public var minLoudnessDb: Float = 3
     /// A box with no `level` for this long is ignored.
     public var staleS = 1.0
+    /// Always point at one of the 4 box directions (the loudest box), never in between. The
+    /// arrow also snaps whenever fewer than 4 boxes report: with a box missing, the tug of war
+    /// can point the wrong way (no RIGHT box: a sound from the right pulls left), while snapping
+    /// is never more than 90° off (MissingBoxDirectionTests).
+    public var cardinalOnly = false
     /// Switch the audio stream when another box's average loudness over `switchAverageS` is
     /// louder by this much ...
     public var switchMarginDb: Float = 3
@@ -34,7 +39,7 @@ public struct DirectionConfig: Sendable {
 
 /// Tracks the 4 boxes' levels. Feed every `BoxLevel`; ask for the direction and the loudest box.
 public struct DirectionTracker: Sendable {
-    public let config: DirectionConfig
+    public private(set) var config: DirectionConfig
     private var history: [BoxPosition: [(t: Double, db: Float)]] = [:]
     private var frozenQuiet: [BoxPosition: Float]?
     private var candidate: (box: BoxPosition, since: Double)?
@@ -42,6 +47,9 @@ public struct DirectionTracker: Sendable {
     public private(set) var streamingBox: BoxPosition?
 
     public init(config: DirectionConfig = DirectionConfig()) { self.config = config }
+
+    /// Settings > "4 directions only", changed while running.
+    public mutating func setCardinalOnly(_ on: Bool) { config.cardinalOnly = on }
 
     public mutating func add(_ level: BoxLevel, at t: Double) {
         var h = history[level.box] ?? []
@@ -91,12 +99,18 @@ public struct DirectionTracker: Sendable {
         let l = Dictionary(uniqueKeysWithValues: BoxPosition.allCases.compactMap { b in loudness(b, at: t).map { (b, $0) } })
         guard l.count >= 2, let loudest = l.max(by: { $0.value < $1.value }),
               loudest.value >= config.minLoudnessDb else { return nil }
+        if snapsToBox(reporting: l.count) { return loudest.key.facingDeg }
         let sideways = (l[.right] ?? 0) - (l[.left] ?? 0)
         let forward = (l[.front] ?? 0) - (l[.back] ?? 0)
         if (sideways * sideways + forward * forward).squareRoot() < config.minVectorDb {
             return loudest.key.facingDeg
         }
         return Azimuth.normalized(atan2(sideways, forward) * 180 / .pi)
+    }
+
+    /// Point at one box instead of blending: forced by `cardinalOnly`, or a box is missing.
+    private func snapsToBox(reporting: Int) -> Bool {
+        config.cardinalOnly || reporting < BoxPosition.allCases.count
     }
 
     /// Direction and level of ONE sound class when several sounds play at once (all-boxes
@@ -113,12 +127,19 @@ public struct DirectionTracker: Sendable {
     /// `levelDb` is the loudness of the box with the most evidence. `azimuthDeg` is nil when that
     /// box isn't clearly above its quiet level or fewer than 2 boxes are reporting.
     public func classDirection(evidence: [BoxPosition: Float], at t: Double) -> (azimuthDeg: Float?, levelDb: Float?) {
-        guard let (anchor, maxEvidence) = evidence.filter({ $0.value > 0 }).max(by: { $0.value < $1.value }),
+        // Ties (several boxes equally sure) go to the louder box. Dictionary order is random per
+        // run, so without this a quiet box could anchor and the sound lose its direction.
+        guard let (anchor, maxEvidence) = evidence.filter({ $0.value > 0 }).max(by: {
+                  ($0.value, loudness($0.key, at: t) ?? -1) < ($1.value, loudness($1.key, at: t) ?? -1) }),
               let anchorDb = loudness(anchor, at: t) else { return (nil, nil) }
         let reporting = BoxPosition.allCases.filter { loudness($0, at: t) != nil }
         guard reporting.count >= 2, anchorDb >= config.minLoudnessDb else { return (nil, anchorDb) }
         var pull: [BoxPosition: Float] = [:]
         for b in reporting { pull[b] = (loudness(b, at: t) ?? 0) * max(0, evidence[b] ?? 0) / maxEvidence }
+        if snapsToBox(reporting: reporting.count),
+           let strongest = pull.max(by: { $0.value < $1.value }), strongest.value > 0 {
+            return (strongest.key.facingDeg, anchorDb)
+        }
         let sideways = (pull[.right] ?? 0) - (pull[.left] ?? 0)
         let forward = (pull[.front] ?? 0) - (pull[.back] ?? 0)
         if (sideways * sideways + forward * forward).squareRoot() < config.minVectorDb {

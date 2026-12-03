@@ -25,6 +25,7 @@ struct SettingsView: View {
     @AppStorage(SettingKey.wristbandHaptics) private var haptics = true
     @AppStorage(SettingKey.pushAlerts) private var pushAlerts = true
     @AppStorage(SettingKey.showDistance) private var showDistance = true
+    @AppStorage(SettingKey.cardinalDirections) private var cardinalDirections = false
     @AppStorage(SettingKey.detect(.urgent)) private var detectUrgent = true
     @AppStorage(SettingKey.detect(.traffic)) private var detectTraffic = true
     @AppStorage(SettingKey.detect(.speech)) private var detectSpeech = true
@@ -115,8 +116,13 @@ struct SettingsView: View {
                     Divider().overlay(Theme.line)
                     iconToggle(symbol: "figure.stand", title: "Show distance labels",
                                subtitle: "Meters next to each recorded sound", isOn: $showDistance)
+                    Divider().overlay(Theme.line)
+                    iconToggle(symbol: "arrow.up.and.down.and.arrow.left.and.right", title: "4 directions only",
+                               subtitle: "Arrows point front, back, left or right, never in between. Always on while a pin is missing.",
+                               isOn: $cardinalDirections)
                 }
                 .card()
+                .onChange(of: cardinalDirections) { LiveSession.shared.updateDirectionMode() }
             }
             .padding(.horizontal, 24)
             .padding(.top, 12)
