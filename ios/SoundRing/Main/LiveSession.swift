@@ -91,12 +91,13 @@ final class LiveSession {
                 source = s
                 s.start()
             }
-            // .allBoxes: every box streams and gets its own detector, so overlapping sounds each
-            // keep their own arrow (docs/multi-sound.md). Use .loudestBox to save Bluetooth/battery.
+            // One sound, one direction at a time: .loudestBox follows the loudest box only (more
+            // accurate than .allBoxes, which gave overlapping sounds their own arrows, and saves
+            // Bluetooth/battery). The Live screen also shows just one cue.
             var direction = DirectionConfig()
             direction.cardinalOnly = UserDefaults.standard.bool(forKey: SettingKey.cardinalDirections)
             let engine = DetectionEngine(source: source, classifier: classifier, rules: rules,
-                                         direction: direction, mode: .allBoxes)
+                                         direction: direction, mode: .loudestBox)
             self.engine = engine
             tasks.append(Task.detached { await engine.run() })
             tasks.append(Task { [weak self] in

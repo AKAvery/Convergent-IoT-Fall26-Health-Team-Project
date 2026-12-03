@@ -44,6 +44,9 @@ struct LiveView: View {
         }
     }
 
+    /// Only one sound is ever shown, in whatever direction it comes from.
+    private var shown: [SoundCue] { main.map { [$0] } ?? [] }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
@@ -63,7 +66,7 @@ struct LiveView: View {
                     }
                 }
                 .buttonStyle(.plain)
-                LivePanel(cues: visible, filter: $filter, showDistance: showDistance)
+                LivePanel(cues: shown, filter: $filter, showDistance: showDistance)
                     .padding(.vertical, 6)
                 if let main {
                     LiveSoundCard(cue: main, showDistance: showDistance)
