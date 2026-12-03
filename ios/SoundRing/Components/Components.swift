@@ -12,7 +12,7 @@ struct PrimaryButton: View {
             Text(title)
                 .font(.headline)
                 .frame(maxWidth: .infinity, minHeight: 52)
-                .background(RoundedRectangle(cornerRadius: 16).fill(Theme.accent))
+                .background(Capsule().fill(Theme.accent))
                 .foregroundStyle(Theme.onAccent)
         }
         .buttonStyle(.plain)
@@ -30,7 +30,7 @@ struct SecondaryButton: View {
             Text(title)
                 .font(.headline)
                 .frame(maxWidth: .infinity, minHeight: 52)
-                .background(RoundedRectangle(cornerRadius: 16).fill(Theme.surfaceRaised))
+                .background(Capsule().fill(Theme.surfaceRaised))
                 .foregroundStyle(dimmed ? Theme.secondaryText : Theme.text)
         }
         .buttonStyle(.plain)
@@ -39,8 +39,8 @@ struct SecondaryButton: View {
 
 /// Rounded dark card with a thin border.
 struct CardBackground: ViewModifier {
-    var radius: CGFloat = 18
-    var stroke: Color = Theme.line
+    var radius: CGFloat = 24
+    var stroke: Color = .clear
 
     func body(content: Content) -> some View {
         content
@@ -50,25 +50,8 @@ struct CardBackground: ViewModifier {
 }
 
 extension View {
-    func card(radius: CGFloat = 18, stroke: Color = Theme.line) -> some View {
+    func card(radius: CGFloat = 24, stroke: Color = .clear) -> some View {
         modifier(CardBackground(radius: radius, stroke: stroke))
-    }
-}
-
-/// The round person button top-right on Home and Pins. Opens the profile.
-struct AvatarButton: View {
-    let action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            Image(systemName: "figure.stand")
-                .font(.title3)
-                .foregroundStyle(Theme.accent)
-                .frame(width: 40, height: 40)
-                .background(Circle().fill(Theme.accentDim))
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel("Profile")
     }
 }
 
@@ -145,5 +128,30 @@ struct PerspectiveGrid: View {
             }
             ctx.stroke(lines, with: .color(Theme.accent.opacity(0.08)), lineWidth: 1)
         }
+    }
+}
+
+/// Animated bars under the Live card.
+struct Waveform: View {
+    let color: Color
+    var bars = 46
+
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 1 / 20)) { timeline in
+            let t = timeline.date.timeIntervalSinceReferenceDate
+            Canvas { ctx, size in
+                let step = size.width / CGFloat(bars)
+                for i in 0..<bars {
+                    let x = CGFloat(i) * step + step / 2
+                    let center = 1 - abs(Double(i) / Double(bars - 1) - 0.5) * 1.4
+                    let wobble = 0.5 + 0.5 * sin(t * 6 + Double(i) * 0.9) * cos(t * 2.3 + Double(i) * 0.37)
+                    let h = max(2, size.height * CGFloat(max(0.08, center * wobble)))
+                    let bar = Path(roundedRect: CGRect(x: x - 1.25, y: (size.height - h) / 2, width: 2.5, height: h),
+                                   cornerRadius: 1.25)
+                    ctx.fill(bar, with: .color(color))
+                }
+            }
+        }
+        .accessibilityHidden(true)
     }
 }

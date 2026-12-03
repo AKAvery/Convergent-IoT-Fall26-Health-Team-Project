@@ -8,14 +8,7 @@ struct HomeView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 26) {
-                HStack(alignment: .top) {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("Welcome back").foregroundStyle(Theme.secondaryText)
-                        Text(name).font(.largeTitle.bold())
-                    }
-                    Spacer()
-                    AvatarButton { profileTab = .feed }
-                }
+                HaloHeader(title: name, subtitle: "Welcome back")
 
                 commuteCard
 
@@ -31,7 +24,7 @@ struct HomeView: View {
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .padding(14)
-                            .card(radius: 16)
+                            .card(radius: 24)
                         }
                     }
                 }
@@ -50,7 +43,7 @@ struct HomeView: View {
                                 .font(.title3)
                                 .foregroundStyle(Theme.accent)
                                 .frame(width: 40, height: 40)
-                                .background(RoundedRectangle(cornerRadius: 10).fill(Theme.accentDim))
+                                .background(Circle().fill(Theme.surfaceRaised))
                             VStack(alignment: .leading, spacing: 2) {
                                 Text("Live Session \(DemoData.lastSessionMinutesAgo) minutes ago").font(.headline)
                                 Text("\(DemoData.lastSessionSounds) sounds detected")
@@ -60,7 +53,7 @@ struct HomeView: View {
                             Image(systemName: "chevron.right").foregroundStyle(Theme.secondaryText)
                         }
                         .padding(14)
-                        .card(radius: 16)
+                        .card(radius: 24)
                     }
                     .buttonStyle(.plain)
                 }
@@ -95,7 +88,7 @@ struct HomeView: View {
             PrimaryButton(title: "Connect & start live view") { tab = .live }
         }
         .padding(18)
-        .card(radius: 22, stroke: Theme.accent.opacity(0.7))
+        .card(radius: 28)
     }
 
     private func section(_ title: String, @ViewBuilder content: () -> some View) -> some View {
@@ -119,7 +112,7 @@ struct HomeView: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(14)
-            .card(radius: 16)
+            .card(radius: 24)
         }
         .buttonStyle(.plain)
     }

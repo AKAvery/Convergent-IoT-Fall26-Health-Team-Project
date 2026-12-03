@@ -56,17 +56,17 @@ struct ProfileView: View {
                 Button { tab = .edit } label: {
                     Image(systemName: "square.and.pencil").font(.title3.weight(.semibold))
                 }
-                .tint(.white)
+                .tint(Theme.text)
                 .accessibilityLabel("Edit profile")
             }
         }
-        .tint(.white)
+        .tint(Theme.text)
     }
 
     private var header: some View {
         VStack(spacing: 14) {
             ZStack(alignment: .top) {
-                Theme.accent.frame(height: 150)
+                Theme.surface.frame(height: 150)
                 ZStack(alignment: .bottomTrailing) {
                     Image("ProfileAvatar")
                         .resizable()

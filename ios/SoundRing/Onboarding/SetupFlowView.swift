@@ -47,7 +47,7 @@ struct FindPinsStep: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Find your pins").font(.largeTitle.bold())
+            Text("Find your pins").haloTitle(32)
             Text("Place your pins in close vicinity to your mobile phone.")
                 .foregroundStyle(Theme.secondaryText)
                 .fixedSize(horizontal: false, vertical: true)
@@ -159,7 +159,7 @@ struct ConnectingStep: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Connecting...").font(.largeTitle.bold())
+            Text("Connecting...").haloTitle(32)
             Text("Linking to your Halo pins. Keep your pins close -- this takes about 30 seconds.")
                 .foregroundStyle(Theme.secondaryText)
 

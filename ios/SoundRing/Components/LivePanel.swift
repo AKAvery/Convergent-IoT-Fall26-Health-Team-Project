@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Which sounds the Live screen shows. The same three options as the chips and the menu.
 enum LiveFilter: String, CaseIterable, Identifiable {
-    case all = "All sounds", urgent = "Urgent only", speech = "Speech"
+    case all = "All sounds", urgent = "Urgent", speech = "Speech"
     var id: Self { self }
 
     func includes(_ cue: SoundCue) -> Bool {
@@ -14,8 +14,8 @@ enum LiveFilter: String, CaseIterable, Identifiable {
     }
 }
 
-/// The grid + dial box with the "All sounds" menu and "N active" pill. Used on Live and in the
-/// Profile feed post.
+/// The radar. The compact one (Profile feed post) also carries the filter menu and the
+/// "N active" pill; on the Live screen those are the chips above it.
 struct LivePanel: View {
     let cues: [SoundCue]
     @Binding var filter: LiveFilter
@@ -24,36 +24,34 @@ struct LivePanel: View {
 
     var body: some View {
         ZStack(alignment: .bottom) {
-            PerspectiveGrid()
-            SoundDial(cues: cues, centerSymbol: "scope", showDistance: showDistance,
-                      compact: compact, showBackdrop: false)
-                .padding(compact ? 8 : 12)
-                .padding(.bottom, compact ? 20 : 28)
-            HStack {
-                Menu {
-                    Picker("Show", selection: $filter) {
-                        ForEach(LiveFilter.allCases) { Text($0.rawValue).tag($0) }
+            RadarDial(cues: cues, compact: compact)
+                .padding(compact ? 8 : 0)
+                .padding(.bottom, compact ? 24 : 0)
+            if compact {
+                HStack {
+                    Menu {
+                        Picker("Show", selection: $filter) {
+                            ForEach(LiveFilter.allCases) { Text($0.rawValue).tag($0) }
+                        }
+                    } label: {
+                        HStack(spacing: 6) {
+                            Text(filter.rawValue)
+                            Image(systemName: "chevron.down").font(.caption2.bold())
+                        }
+                        .font(Font.caption.weight(.semibold))
+                        .foregroundStyle(Theme.text)
+                        .padding(.horizontal, 12).padding(.vertical, 8)
+                        .background(Capsule().fill(Theme.surfaceRaised))
                     }
-                } label: {
-                    HStack(spacing: 6) {
-                        Circle().fill(Theme.accent).frame(width: 7, height: 7)
-                        Text(filter.rawValue)
-                        Image(systemName: "chevron.down").font(.caption2.bold())
-                    }
-                    .font((compact ? Font.caption : .subheadline).weight(.semibold))
-                    .foregroundStyle(Theme.text)
-                    .padding(.horizontal, 12).padding(.vertical, 8)
-                    .background(Capsule().fill(Theme.surfaceRaised))
+                    Spacer()
+                    Text("\(cues.count) active")
+                        .font(Font.caption.weight(.semibold))
+                        .padding(.horizontal, 12).padding(.vertical, 8)
+                        .background(Capsule().fill(Theme.surfaceRaised))
                 }
-                Spacer()
-                Text("\(cues.count) active")
-                    .font((compact ? Font.caption : .subheadline).weight(.semibold))
-                    .padding(.horizontal, 12).padding(.vertical, 8)
-                    .background(Capsule().fill(Theme.surfaceRaised))
+                .padding(8)
             }
-            .padding(compact ? 8 : 12)
         }
-        .clipShape(RoundedRectangle(cornerRadius: 22))
-        .background(RoundedRectangle(cornerRadius: 22).fill(Theme.background))
+        .background(RoundedRectangle(cornerRadius: 22).fill(compact ? Theme.surface : .clear))
     }
 }
