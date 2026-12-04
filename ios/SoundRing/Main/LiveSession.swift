@@ -103,7 +103,7 @@ final class LiveSession {
             tasks.append(Task { [weak self] in
                 for await snapshot in engine.activeEvents {
                     self?.events = snapshot
-                    Notifier.shared.eventsChanged(snapshot)
+                    Buzzer.shared.eventsChanged(snapshot)
                     self?.saveFinished(snapshot)
                 }
             })
@@ -120,7 +120,6 @@ final class LiveSession {
             })
             let feed = nameFeed
             tasks.append(Task.detached { for await f in engine.audioFrames { feed.feed(f.samples) } })
-            Notifier.shared.requestPermission()
             running = true
             error = nil
             updateNameAlerts()
@@ -202,7 +201,7 @@ final class LiveSession {
         Self.log.info("name heard (\(heard.isFinal ? "final" : "in-progress", privacy: .public))")
         let az = status.azimuthDeg
         nameAlerts.insert(NameAlert(text: heard.text, azimuthDeg: az, at: heard.at), at: 0)
-        Notifier.shared.nameHeard(azimuthDeg: az)
+        Buzzer.shared.nameHeard(azimuthDeg: az)
         nameAlerts.removeAll { Date().timeIntervalSince($0.at) > NameAlert.showS }
     }
 
