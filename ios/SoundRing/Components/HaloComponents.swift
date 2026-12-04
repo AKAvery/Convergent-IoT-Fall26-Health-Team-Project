@@ -94,26 +94,41 @@ struct MenuBar: View {
         (.pins, "My Pins", "point.3.connected.trianglepath.dotted"),
     ]
 
+    @Namespace private var selection
+
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Menu bar").font(.subheadline)
             HStack {
                 ForEach(Self.items, id: \.tab) { item in
-                    Button { tab = item.tab } label: {
+                    let selected = tab == item.tab
+                    Button {
+                        guard !selected else { return }
+                        withAnimation(.snappy(duration: 0.25)) { tab = item.tab }
+                    } label: {
                         VStack(spacing: 8) {
                             Image(systemName: item.symbol)
                                 .font(.system(size: 22))
-                                .foregroundStyle(tab == item.tab ? Theme.onAccent : Theme.text)
+                                .foregroundStyle(selected ? Theme.onAccent : Theme.text)
                                 .frame(width: 62, height: 62)
-                                .background(Circle().fill(tab == item.tab ? Theme.accent : Theme.surfaceRaised))
+                                .background {
+                                    Circle().fill(Theme.surfaceRaised)
+                                    if selected {
+                                        // One circle that slides between items instead of jumping.
+                                        Circle().fill(Theme.accent)
+                                            .matchedGeometryEffect(id: "selection", in: selection)
+                                    }
+                                }
                             Text(item.title).font(.caption)
                         }
                         .frame(maxWidth: .infinity)
+                        .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    .accessibilityAddTraits(tab == item.tab ? .isSelected : [])
+                    .accessibilityAddTraits(selected ? .isSelected : [])
                 }
             }
+            .sensoryFeedback(.selection, trigger: tab)
         }
         .foregroundStyle(Theme.text)
         .padding(.horizontal, 16).padding(.vertical, 14)
