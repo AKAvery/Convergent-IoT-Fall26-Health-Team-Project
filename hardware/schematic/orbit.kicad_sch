@@ -1,0 +1,1030 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "6b6651f6-83cb-4166-be29-ef589db06d5e")
+	(paper "A4")
+	(title_block
+		(title "Orbit Sound Box")
+		(date "2026-11-05")
+		(rev "1")
+		(company "Texas Convergent IoT Health Fall 2026")
+		(comment 1 "Drawn by Lydia Du")
+		(comment 2 "One box shown; all 4 boxes are wired identically")
+	)
+	(lib_symbols
+		(symbol "orbit components:INMP441"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "MK"
+				(at 0 6.604 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "INMP441 I2S Microphone"
+				(at 0.254 -6.858 0)
+				(do_not_autoplace)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "INMP441_0_1"
+				(rectangle
+					(start -7.62 5.08)
+					(end 7.62 -5.08)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "INMP441_1_1"
+				(pin input line
+					(at -10.16 2.54 0)
+					(length 2.54)
+					(name "L/R"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -10.16 0 0)
+					(length 2.54)
+					(name "SD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -10.16 -2.54 0)
+					(length 2.54)
+					(name "SCK"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 2.54 180)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 10.16 0 180)
+					(length 2.54)
+					(name "VDD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 10.16 -2.54 180)
+					(length 2.54)
+					(name "WS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "orbit components:XIAO_ESP32C3"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 13.208 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Seeed Studio XIAO ESP32-C3"
+				(at 0.254 -13.208 0)
+				(do_not_autoplace)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "XIAO_ESP32C3_0_1"
+				(rectangle
+					(start -12.7 11.43)
+					(end 12.7 -11.43)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "XIAO_ESP32C3_1_1"
+				(text "USB-C"
+					(at 0 10.16 0)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -15.24 7.62 0)
+					(length 2.54)
+					(name "D0/GPIO2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -15.24 5.08 0)
+					(length 2.54)
+					(name "D1/GPIO3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -15.24 2.54 0)
+					(length 2.54)
+					(name "D2/GPIO4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -15.24 0 0)
+					(length 2.54)
+					(name "D3/GPIO5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -15.24 -2.54 0)
+					(length 2.54)
+					(name "D4/GPIO6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -15.24 -5.08 0)
+					(length 2.54)
+					(name "D5/GPIO7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -15.24 -7.62 0)
+					(length 2.54)
+					(name "D6/GPIO21"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 15.24 7.62 180)
+					(length 2.54)
+					(name "5V"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 15.24 5.08 180)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 15.24 2.54 180)
+					(length 2.54)
+					(name "3V3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 15.24 0 180)
+					(length 2.54)
+					(name "D10/GPIO10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 15.24 -2.54 180)
+					(length 2.54)
+					(name "D9/GPIO9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 15.24 -5.08 180)
+					(length 2.54)
+					(name "D8/GPIO8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 15.24 -7.62 180)
+					(length 2.54)
+					(name "D7/GPIO20"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(text "Orbit sound box wiring for one box (all 4 boxes are identical). \nNo resistors or other parts between the microcontroller and the microphone. \nL/R is wired to GND because this selects the left I2S channel, which is the only one used (right channel not used). \nThe I2S left/right channel is unrelated to where the box is worn on the body. \nSet position = FRONT/BACK/LEFT/RIGHT in firmware/platformio.ini before flashing each box.\n"
+		(exclude_from_sim no)
+		(at 98.552 108.966 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b6a7cfac-9777-4f98-ae5e-652c32b4e391")
+	)
+	(junction
+		(at 158.75 80.01)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "03d893e5-74fd-467a-b5cc-5b3e8b6fe16f")
+	)
+	(no_connect
+		(at 102.87 80.01)
+		(uuid "122a250b-3026-4db7-b908-c37cafc0ca53")
+	)
+	(no_connect
+		(at 133.35 77.47)
+		(uuid "2184f0a4-2505-4d7c-98c4-c372a6da05be")
+	)
+	(no_connect
+		(at 133.35 90.17)
+		(uuid "314bda31-e446-4156-b4b3-1d77ccb6704c")
+	)
+	(no_connect
+		(at 102.87 92.71)
+		(uuid "45b7aafe-f4a4-444a-9ba6-e745456734e2")
+	)
+	(no_connect
+		(at 133.35 85.09)
+		(uuid "7325a958-b833-410e-8797-7cb51325702b")
+	)
+	(no_connect
+		(at 102.87 77.47)
+		(uuid "78a5c533-87f1-46b8-9588-bd3894aa57b5")
+	)
+	(no_connect
+		(at 133.35 92.71)
+		(uuid "c4fc0ff1-182d-4409-8c9d-b0b78a85e565")
+	)
+	(no_connect
+		(at 102.87 82.55)
+		(uuid "d32b2ad2-bbdc-4dab-b013-4b0368a86788")
+	)
+	(no_connect
+		(at 133.35 87.63)
+		(uuid "fc047362-d6e1-47d8-a08b-da3dffdb22db")
+	)
+	(wire
+		(pts
+			(xy 102.87 87.63) (xy 99.06 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0405d1a5-b6d3-4a6d-a736-26e94cd77261")
+	)
+	(wire
+		(pts
+			(xy 185.42 83.82) (xy 181.61 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "057733a2-e8bc-4e2f-a2dd-1fa9c3d4b6d8")
+	)
+	(wire
+		(pts
+			(xy 184.15 81.28) (xy 184.15 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1988d594-e205-4c27-b179-89b24268597a")
+	)
+	(wire
+		(pts
+			(xy 146.05 86.36) (xy 161.29 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3d3c8f10-3f4c-4d8e-8bb9-dbc5a00474a7")
+	)
+	(wire
+		(pts
+			(xy 100.33 90.17) (xy 100.33 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3d5c5033-9bd5-4ff7-8250-a7947e5470f6")
+	)
+	(wire
+		(pts
+			(xy 151.13 71.12) (xy 185.42 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "415387b5-16aa-423c-8683-c5f69b2168e7")
+	)
+	(wire
+		(pts
+			(xy 99.06 101.6) (xy 185.42 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "490ed485-1d39-4555-81ef-1e72f803fcf3")
+	)
+	(wire
+		(pts
+			(xy 185.42 86.36) (xy 185.42 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4c991d3a-366e-4e85-ba2a-e1815c7a46c8")
+	)
+	(wire
+		(pts
+			(xy 185.42 71.12) (xy 185.42 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5a0ef8d6-2686-4d87-ac74-3a1f6ad1a644")
+	)
+	(wire
+		(pts
+			(xy 158.75 81.28) (xy 158.75 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7587ce1d-10d8-42f1-a48f-d19a8837a3a9")
+	)
+	(wire
+		(pts
+			(xy 99.06 85.09) (xy 99.06 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8611bfa5-8920-42c7-b584-981461e6efc2")
+	)
+	(wire
+		(pts
+			(xy 153.67 83.82) (xy 153.67 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "904ce5a7-c0a5-44b4-a14b-43ffbbbf0b94")
+	)
+	(wire
+		(pts
+			(xy 153.67 83.82) (xy 161.29 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9b432d92-0b77-4a89-9fcf-85331e7ae3e7")
+	)
+	(wire
+		(pts
+			(xy 158.75 73.66) (xy 158.75 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "be61c1b1-19bf-4268-aba4-70df96121372")
+	)
+	(wire
+		(pts
+			(xy 133.35 80.01) (xy 158.75 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c6fcdc53-2454-4b7d-a894-8c3f395b50e1")
+	)
+	(wire
+		(pts
+			(xy 151.13 82.55) (xy 151.13 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c7451fbf-77be-45bb-8df0-a97d856967e9")
+	)
+	(wire
+		(pts
+			(xy 161.29 81.28) (xy 158.75 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c7afc1c0-0d65-43aa-b741-1b31cc59aa4c")
+	)
+	(wire
+		(pts
+			(xy 99.06 87.63) (xy 99.06 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c7b4ca7d-328e-410a-b0bc-deae7dbd3011")
+	)
+	(wire
+		(pts
+			(xy 100.33 100.33) (xy 153.67 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cc9f4445-1af6-404b-bb97-c4a7b64e4aff")
+	)
+	(wire
+		(pts
+			(xy 185.42 86.36) (xy 181.61 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cf74f035-9687-4fa7-adb7-6eb17e264232")
+	)
+	(wire
+		(pts
+			(xy 184.15 73.66) (xy 158.75 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e20d801d-76a6-493e-a9be-f53f3c09744b")
+	)
+	(wire
+		(pts
+			(xy 146.05 68.58) (xy 146.05 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e70eb1c1-20fb-480a-9c28-22cc44481bd6")
+	)
+	(wire
+		(pts
+			(xy 181.61 81.28) (xy 184.15 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eb3ceda3-d0f7-4f83-aa21-771964c9560b")
+	)
+	(wire
+		(pts
+			(xy 102.87 85.09) (xy 99.06 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f0284c95-194a-4c23-8650-b437debc2f7f")
+	)
+	(wire
+		(pts
+			(xy 133.35 82.55) (xy 151.13 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f73be3e4-7b54-42e9-9c87-90164562a50d")
+	)
+	(wire
+		(pts
+			(xy 99.06 68.58) (xy 146.05 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f86f08d1-49bb-4c8f-8a5b-3ab3f09bec12")
+	)
+	(wire
+		(pts
+			(xy 102.87 90.17) (xy 100.33 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fd489ce3-eec8-4d18-815e-df10444f46a4")
+	)
+	(symbol
+		(lib_id "orbit components:XIAO_ESP32C3")
+		(at 118.11 85.09 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "317422f7-6889-43a1-95ea-50d0404d2ae6")
+		(property "Reference" "U1"
+			(at 118.11 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Seeed Studio XIAO ESP32-C3"
+			(at 118.364 98.298 0)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 118.11 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 118.11 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 118.11 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "48a11682-91de-42c0-bb6d-2e982fca6a04")
+		)
+		(pin "3"
+			(uuid "4134284e-5bb1-440c-bc64-9e9e1d832b03")
+		)
+		(pin "4"
+			(uuid "7e065b40-b051-4fb4-88b2-941df7a3ede1")
+		)
+		(pin "5"
+			(uuid "21d41bcb-7f85-4ec9-806e-3d094080d19d")
+		)
+		(pin "6"
+			(uuid "2b531f6b-caca-48eb-8388-68d09653f41c")
+		)
+		(pin "7"
+			(uuid "83dbcb27-997a-491d-bb0f-febdd12110a3")
+		)
+		(pin "14"
+			(uuid "01681981-5359-4a21-af9a-1d1521029165")
+		)
+		(pin "13"
+			(uuid "a3638616-6875-4f58-a60b-d7dc7387cb4a")
+		)
+		(pin "12"
+			(uuid "8fbc997a-d94d-4b6e-892d-e8b361b35d88")
+		)
+		(pin "11"
+			(uuid "fbd8e968-ab95-4ff0-86b3-d70ac2c35fbb")
+		)
+		(pin "10"
+			(uuid "8c617e5e-8268-4d98-8419-e25dc5941a1f")
+		)
+		(pin "9"
+			(uuid "518de533-ed54-4cb3-9012-6c07d9713b29")
+		)
+		(pin "8"
+			(uuid "d6a1e1ec-24c8-4770-93ef-c9b5e30fb498")
+		)
+		(pin "1"
+			(uuid "78586003-9043-4a5d-99e9-210eeba0f027")
+		)
+		(instances
+			(project ""
+				(path "/6b6651f6-83cb-4166-be29-ef589db06d5e"
+					(reference "U1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "orbit components:INMP441")
+		(at 171.45 83.82 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b5a6fe2c-ef9c-41b9-bf56-58679b4498ad")
+		(property "Reference" "MK1"
+			(at 171.45 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "INMP441 I2S Microphone"
+			(at 171.704 90.678 0)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 171.45 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 171.45 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 171.45 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "05f40168-8b62-4de4-b89d-6821dec34129")
+		)
+		(pin "4"
+			(uuid "4b4e150a-5327-4a5d-98e2-6f1b0abed4dc")
+		)
+		(pin "6"
+			(uuid "e7744e68-36ee-4a78-b01d-a74afce4a34f")
+		)
+		(pin "1"
+			(uuid "cfbdd4e5-58e2-4597-b0bb-2223f0c1b195")
+		)
+		(pin "3"
+			(uuid "47d2df52-e687-4308-b0e5-7b5b5d9e972a")
+		)
+		(pin "5"
+			(uuid "31abb228-52b5-49ef-82d6-f3e1556fb85b")
+		)
+		(instances
+			(project ""
+				(path "/6b6651f6-83cb-4166-be29-ef589db06d5e"
+					(reference "MK1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)
