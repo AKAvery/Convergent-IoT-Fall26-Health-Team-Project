@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "orbit components")(type "KiCad")(uri "${KIPRJMOD}/orbit components.kicad_sym")(options "")(descr ""))
+)
