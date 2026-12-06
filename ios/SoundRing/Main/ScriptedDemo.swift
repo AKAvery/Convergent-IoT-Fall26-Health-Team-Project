@@ -97,17 +97,17 @@ struct ScriptedDemoView: View {
                     PinsView(demoLinks: ScriptedDemo.links(at: t), demoStreaming: ScriptedDemo.streaming(at: t),
                              demoSummary: ScriptedDemo.summary(at: t))
                 }
-                .safeAreaInset(edge: .bottom, spacing: 0) { MenuBar(tab: .constant(.pins)) }
+                .withMenuBar(.constant(.pins))
             } else if t < ScriptedDemo.toLive {
                 NavigationStack {
                     SettingsView(scriptedGroups: ScriptedDemo.groups(at: t))
                 }
-                .safeAreaInset(edge: .bottom, spacing: 0) { MenuBar(tab: .constant(.settings)) }
+                .withMenuBar(.constant(.settings))
             } else {
                 NavigationStack {
                     LiveView(source: ScriptedCueSource(start: start), summaryOverride: ScriptedDemo.summary(at: t))
                 }
-                .safeAreaInset(edge: .bottom, spacing: 0) { MenuBar(tab: .constant(.live)) }
+                .withMenuBar(.constant(.live))
             }
         }
         .tint(Theme.accent)

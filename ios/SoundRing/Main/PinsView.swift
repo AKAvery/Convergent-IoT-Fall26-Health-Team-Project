@@ -33,10 +33,11 @@ struct PinsView: View {
             VStack(alignment: .leading, spacing: 18) {
                 HaloHeader(title: "My Pins", connectedOverride: demoLinks == nil ? nil : connected > 0)
 
-                PinCluster().frame(height: 250).frame(maxWidth: .infinity)
+                // Kept short so all four pin rows fit above the menu bar without scrolling (the demo is recorded hands-off).
+                PinCluster().scaleEffect(0.68).frame(height: 170).frame(maxWidth: .infinity)
                 VStack(spacing: 10) {
                     Text("Halo Presence Pins")
-                        .font(Theme.display(30)).multilineTextAlignment(.center)
+                        .font(Theme.display(24)).multilineTextAlignment(.center)
                     ProgressView(value: Double(connected), total: 4)
                         .tint(Theme.online)
                         .frame(width: 110)
@@ -100,30 +101,34 @@ struct PinRow: View {
         }
     }
 
+    private var levelText: String? {
+        guard link.state == .connected, let db = link.lastPeakDbfs else { return nil }
+        return String(format: "%.0f dBFS", db)
+    }
+
     var body: some View {
-        HStack(alignment: .top, spacing: 12) {
+        HStack(alignment: .center, spacing: 12) {
             Image(systemName: "paperclip")
-                .font(.title)
+                .font(.title2)
                 .foregroundStyle(link.state == .connected ? Theme.accent : Theme.secondaryText)
-                .frame(width: 56, height: 56)
+                .frame(width: 44, height: 44)
                 .background(Circle().fill(Theme.background.opacity(0.55)))
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: 2) {
                 Text("\(box.rawValue.capitalized) pin").font(.headline)
-                Text(stateText).font(.subheadline).foregroundStyle(Theme.secondaryText)
-                if link.state == .connected, let db = link.lastPeakDbfs {
-                    Text(String(format: "%.0f dBFS", db)).font(.footnote.monospacedDigit())
-                        .foregroundStyle(Theme.secondaryText)
-                }
+                // The level rides on the status line so a connected row is no taller than the others.
+                Text(levelText.map { "\(stateText) \u{00B7} \($0)" } ?? stateText)
+                    .font(.subheadline.monospacedDigit()).foregroundStyle(Theme.secondaryText)
+                    .lineLimit(1).minimumScaleFactor(0.8)
             }
             Spacer()
             Image(systemName: link.lowBattery ? "battery.25" : "battery.100")
                 .font(.title3)
                 .foregroundStyle(link.lowBattery ? Theme.urgent : Theme.secondaryText)
-                .frame(height: 56)
+                .frame(height: 44)
                 .accessibilityLabel(link.lowBattery ? "Battery low" : "Battery OK")
         }
-        .padding(10)
-        .card(radius: 26, stroke: streaming ? Theme.accent.opacity(0.6) : .clear)
+        .padding(8)
+        .card(radius: 22, stroke: streaming ? Theme.accent.opacity(0.6) : .clear)
         .accessibilityElement(children: .combine)
     }
 }

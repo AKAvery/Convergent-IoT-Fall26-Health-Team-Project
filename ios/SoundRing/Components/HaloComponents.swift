@@ -6,7 +6,7 @@ import SwiftUI
 // MARK: - Header
 
 /// What the home button and "+" do; set once by MainTabsView so the screens don't need bindings.
-private struct GoHomeKey: EnvironmentKey { static let defaultValue: () -> Void = {} }
+private struct GoHomeKey: EnvironmentKey { nonisolated(unsafe) static let defaultValue: () -> Void = {} }
 extension EnvironmentValues {
     var goHome: () -> Void {
         get { self[GoHomeKey.self] }
@@ -99,16 +99,15 @@ struct MenuBar: View {
     ]
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("Menu bar").font(.subheadline)
+        VStack(alignment: .leading, spacing: 0) {
             HStack {
                 ForEach(Self.items, id: \.tab) { item in
                     Button { tab = item.tab } label: {
-                        VStack(spacing: 8) {
+                        VStack(spacing: 4) {
                             Image(systemName: item.symbol)
-                                .font(.system(size: 22))
+                                .font(.system(size: 19))
                                 .foregroundStyle(tab == item.tab ? Theme.onAccent : Theme.text)
-                                .frame(width: 62, height: 62)
+                                .frame(width: 46, height: 46)
                                 .background(Circle().fill(tab == item.tab ? Theme.accent : Theme.surfaceRaised))
                             Text(item.title).font(.caption)
                         }
@@ -120,10 +119,27 @@ struct MenuBar: View {
             }
         }
         .foregroundStyle(Theme.text)
-        .padding(.horizontal, 16).padding(.vertical, 14)
-        .background(RoundedRectangle(cornerRadius: 30).fill(Theme.surface))
+        .padding(.horizontal, 16).padding(.vertical, 8)
+        .background(RoundedRectangle(cornerRadius: 26).fill(Theme.surface))
         .padding(.horizontal, 12)
-        .padding(.bottom, 4)
+        .padding(.top, 6)
+        // Opaque strip behind the card down to the screen edge, so scrolled content from the open tab
+        // doesn't show through under the bar (it read as a grey bar that changed with each tab).
+        .background(Theme.background.ignoresSafeArea(edges: .bottom))
+    }
+}
+
+extension View {
+    /// Puts the menu bar under a main screen. It is stacked below the screen rather than inset over it,
+    /// so a screen's scroll view ends at the bar's top edge and its last rows can always scroll into view
+    /// (as an inset, the scroll views still treated the area under the bar as visible). Also hides the
+    /// system tab bar, which iOS 26 only honours on the tab's own content.
+    func withMenuBar(_ tab: Binding<MainTab>) -> some View {
+        VStack(spacing: 0) {
+            self.frame(maxHeight: .infinity)
+            MenuBar(tab: tab)
+        }
+        .toolbar(.hidden, for: .tabBar)
     }
 }
 

@@ -11,15 +11,15 @@ struct MainTabsView: View {
     @State private var tab: MainTab = .home
 
     var body: some View {
+        // The menu bar and the hidden system tab bar are set on each tab, not on the TabView: iOS 26
+        // ignores the hidden tab bar there and kept drawing its own grey bar under ours.
         TabView(selection: $tab) {
-            NavigationStack { HomeView(tab: $tab) }.tag(MainTab.home)
-            NavigationStack { LiveView() }.tag(MainTab.live)
-            NavigationStack { PinsView() }.tag(MainTab.pins)
-            NavigationStack { SettingsView() }.tag(MainTab.settings)
+            NavigationStack { HomeView(tab: $tab) }.withMenuBar($tab).tag(MainTab.home)
+            NavigationStack { LiveView() }.withMenuBar($tab).tag(MainTab.live)
+            NavigationStack { PinsView() }.withMenuBar($tab).tag(MainTab.pins)
+            NavigationStack { SettingsView() }.withMenuBar($tab).tag(MainTab.settings)
         }
-        .toolbar(.hidden, for: .tabBar)
         .environment(\.goHome) { tab = .home }
-        .safeAreaInset(edge: .bottom, spacing: 0) { MenuBar(tab: $tab) }
         .background(Theme.background)
     }
 }
