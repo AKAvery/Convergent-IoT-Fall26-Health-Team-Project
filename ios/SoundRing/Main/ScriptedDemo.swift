@@ -13,7 +13,7 @@ import UIKit
 ///
 ///   0:00–0:09.5  My Pins: front, back, left, right connect (3, 4.5, 6, 7.5 s)
 ///   0:09.5       Live View
-///   0:16.2–0:20  "Your name" from BEHIND (friend calls "David!")
+///   0:16.2–0:20  "Your name" from BEHIND (friend calls "Ethan!")
 ///   0:20.1–0:25.8  Clap from the LEFT: noisy table
 ///   0:25.8–0:28.6  Settings: Speech, Ambient, Traffic switch off; only Urgent stays on
 ///   0:28.6       Live View, quiet
@@ -72,7 +72,7 @@ enum ScriptedDemo {
                                 label: .alarm, azimuthDeg: 0))
         }
         if name.contains(t) {
-            out.append(SoundCue(id: "demo-name", title: "Your name", kind: SoundCue.quote("David!"),
+            out.append(SoundCue(id: "demo-name", title: "Your name", kind: SoundCue.quote("Ethan!"),
                                 symbol: "person.wave.2.fill", group: .urgent, azimuthDeg: 180))
         }
         if clap.contains(t) {
