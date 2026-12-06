@@ -30,6 +30,8 @@ struct LiveView: View {
 
     /// Settings "Sounds to detect" and "Filter sounds" first, then this screen's filter.
     private var visible: [SoundCue] {
+        // The scripted demo decides itself what shows; the phone's saved filters don't apply.
+        if summaryOverride != nil { return model.cues.filter { filter.includes($0) } }
         let muted = MutedSounds.parse(mutedSounds)
         return model.cues.filter { cue in
             if let label = cue.label, muted.contains(label) { return false }
