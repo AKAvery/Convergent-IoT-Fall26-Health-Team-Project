@@ -2,7 +2,7 @@
 
 Fortnite's "visualize sound effects," in real life.
 
-Four small sound boxes worn on the body hear the sounds around you. The iPhone app works out
+Four small modules worn on the body hear the sounds around you. The iPhone app works out
 where each sound came from and what it is, then shows it as an arrow around a bird's-eye view
 of you. Built for people who are deaf or hard of hearing, and for anyone who wants sound
 awareness (safety, privacy, babies). Texas Convergent IoT, Fall 2026.
